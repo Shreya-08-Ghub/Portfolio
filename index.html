@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Shreya Santosh Palhade - Second-Year B.Tech Student in Electronics & Computer Engineering at Zeal College of Engineering and Research, Pune. Full-Stack Web Development, Procedural 3D Modeling, and AI Visual Media.">
+  <meta name="keywords" content="Shreya Palhade, Portfolio, Electronics and Computer Engineering, Zeal College of Engineering, Pune, SPPU, Full Stack Developer, Blender Python, WebGL, Next.js">
+  <meta name="author" content="Shreya Santosh Palhade">
+  <title>Shreya Santosh Palhade | Portfolio</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Canvas for Procedural Geometric Ambient Visuals -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper" id="navbar-wrapper">
+    <nav class="navbar container" aria-label="Main Navigation">
+      <a href="#about" class="brand-logo" aria-label="Shreya Palhade Home">
+        <span class="logo-mark">SP</span>
+        <span class="logo-text">Shreya<span>.P</span></span>
+      </a>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#about" class="nav-link active">About</a></li>
+          <li class="nav-item"><a href="#education" class="nav-link">Education</a></li>
+          <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="#certifications" class="nav-link">Achievements</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme" title="Switch Theme">
+          <i class="fa-solid fa-moon moon-icon"></i>
+          <i class="fa-solid fa-sun sun-icon"></i>
+        </button>
+
+        <a href="#contact" class="btn btn-sm btn-primary nav-cta">Let's Connect</a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: ABOUT ME (Hero) -->
+    <section id="about" class="section hero-section">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="badge-pill hero-badge">
+            <span class="pulse-dot"></span>
+            <span>B.Tech Student &amp; Creative Technologist</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="text-highlight">Shreya Santosh Palhade</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Second-Year <strong>Electronics &amp; Computer Engineering</strong> undergraduate at 
+            <strong>Zeal College of Engineering and Research, Pune</strong> <em>(Affiliated with Savitribai Phule Pune University)</em>.
+          </p>
+
+          <p class="hero-bio">
+            Bridging the gap between <strong>full-stack web development</strong>, 
+            <strong>procedural 3D modeling in Blender with Python</strong>, and 
+            <strong>AI-assisted visual media</strong>. Passionate about building robust software ecosystems and interactive graphics that merge engineering rigor with visual craft.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <i class="fa-regular fa-envelope"></i>
+              <span>Get In Touch</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-number">2nd</span>
+              <span class="stat-label">Year B.Tech (ECE)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">6+</span>
+              <span class="stat-label">Campus 360 Modules</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">3D</span>
+              <span class="stat-label">Blender &amp; WebGL Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-graphic">
+          <div class="profile-card-glass">
+            <div class="card-glow"></div>
+            <div class="profile-avatar-wrapper">
+              <div class="avatar-ring"></div>
+              <div class="avatar-placeholder">
+                <span class="avatar-initials">SP</span>
+                <i class="fa-solid fa-code avatar-subicon"></i>
+              </div>
+            </div>
+            <div class="profile-card-header">
+              <h3 class="profile-name">Shreya Palhade</h3>
+              <p class="profile-role">Pune, Maharashtra • SPPU 2025–2029</p>
+            </div>
+
+            <div class="pill-tags">
+              <span class="tech-pill"><i class="fa-brands fa-react"></i> Next.js &amp; React</span>
+              <span class="tech-pill"><i class="fa-solid fa-cube"></i> Blender 3D (Python)</span>
+              <span class="tech-pill"><i class="fa-solid fa-microchip"></i> Electronics &amp; Comp</span>
+              <span class="tech-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Visual Media</span>
+            </div>
+
+            <div class="card-status-bar">
+              <span class="status-indicator"></span>
+              <span>Available for internships &amp; collaborative builds</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: EDUCATION -->
+    <section id="education" class="section education-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Academic Background</span>
+          <h2 class="section-title">Education &amp; Qualifications</h2>
+          <p class="section-subtitle">
+            Strong foundation in hardware architectures, computer science paradigms, and mathematical sciences.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper">
+          <!-- Item 1: B.Tech -->
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <span class="timeline-badge current">Current Academic Program</span>
+                  <h3 class="timeline-title">B.Tech in Electronics &amp; Computer Engineering</h3>
+                  <h4 class="timeline-institution">
+                    <i class="fa-solid fa-building-columns"></i> Zeal College of Engineering and Research, Pune
+                  </h4>
+                  <p class="timeline-affil">
+                    <i class="fa-solid fa-certificate"></i> Affiliated with Savitribai Phule Pune University (SPPU)
+                  </p>
+                </div>
+                <div class="timeline-year">2025 – 2029</div>
+              </div>
+              <p class="timeline-description">
+                Currently in Second Year. Enrolled in an interdisciplinary curriculum uniting cutting-edge computer software systems with electronic hardware fundamentals, signal processing, and low-level compute interfaces.
+              </p>
+              <div class="timeline-tags">
+                <span class="tag">Data Structures &amp; Algorithms</span>
+                <span class="tag">Database Management</span>
+                <span class="tag">Digital Electronics</span>
+                <span class="tag">Computer Networks</span>
+                <span class="tag">Object-Oriented Programming</span>
+                <span class="tag">Microcontrollers</span>
+              </div>
+              <div class="institution-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Narhe, Pune, Maharashtra</span>
+                <span><i class="fa-solid fa-award"></i> Second-Year Standing</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2: HSC -->
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <i class="fa-solid fa-school"></i>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <span class="timeline-badge">Completed</span>
+                  <h3 class="timeline-title">Higher Secondary Certificate (HSC)</h3>
+                  <h4 class="timeline-institution">
+                    <i class="fa-solid fa-school-flag"></i> Class XII Science
+                  </h4>
+                  <p class="timeline-affil">
+                    <i class="fa-solid fa-certificate"></i> Maharashtra State Board of Secondary and Higher Secondary Education
+                  </p>
+                </div>
+                <div class="timeline-year">Class of 2025</div>
+              </div>
+              <p class="timeline-description">
+                Graduated with a science stream concentration emphasizing Mathematics, Physics, Chemistry, and Computer Science fundamentals, cultivating analytical problem-solving and rigorous scientific methodology.
+              </p>
+              <div class="timeline-tags">
+                <span class="tag">Mathematics</span>
+                <span class="tag">Physics</span>
+                <span class="tag">Chemistry</span>
+                <span class="tag">Computer Science</span>
+              </div>
+              <div class="institution-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Maharashtra, India</span>
+                <span><i class="fa-solid fa-check-circle"></i> Completed 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SKILLS -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Technical Competencies</span>
+          <h2 class="section-title">Skills &amp; Tooling</h2>
+          <p class="section-subtitle">
+            Categorized technical capabilities spanning enterprise web development, procedural 3D pipelines, and modern developer tooling.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category 1: Web Development -->
+          <div class="skill-category-card">
+            <div class="skill-card-top">
+              <div class="skill-category-icon">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <div>
+                <h3 class="skill-category-title">Web Development</h3>
+                <p class="skill-category-desc">Modern full-stack web applications and robust architectures</p>
+              </div>
+            </div>
+
+            <div class="skill-items-list">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-brands fa-react"></i> Next.js &amp; React</span>
+                  <span class="skill-level">Full-Stack Framework</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-solid fa-database"></i> Prisma ORM</span>
+                  <span class="skill-level">Database Modeling</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-brands fa-js"></i> JavaScript (ES6+)</span>
+                  <span class="skill-level">Async &amp; Core Logic</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 92%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-brands fa-python"></i> Python</span>
+                  <span class="skill-level">Backend &amp; Scripting</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 88%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-brands fa-html5"></i> HTML5 &amp; <i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                  <span class="skill-level">Responsive Semantics</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+              </div>
+            </div>
+
+            <div class="skill-badges-footer">
+              <span class="badge">Next.js</span>
+              <span class="badge">React</span>
+              <span class="badge">Prisma</span>
+              <span class="badge">HTML5</span>
+              <span class="badge">CSS3</span>
+              <span class="badge">JavaScript</span>
+              <span class="badge">Python</span>
+            </div>
+          </div>
+
+          <!-- Category 2: 3D & Visualization -->
+          <div class="skill-category-card">
+            <div class="skill-card-top">
+              <div class="skill-category-icon">
+                <i class="fa-solid fa-cubes"></i>
+              </div>
+              <div>
+                <h3 class="skill-category-title">3D &amp; Visualization</h3>
+                <p class="skill-category-desc">Automated geometry pipelines, runtime 3D, and AI media</p>
+              </div>
+            </div>
+
+            <div class="skill-items-list">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-solid fa-shapes"></i> Blender</span>
+                  <span class="skill-level">Procedural Modeling</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 92%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-brands fa-python"></i> Python Scripting (bpy)</span>
+                  <span class="skill-level">Automated Generation</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 88%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-solid fa-file-export"></i> .GLB Export Pipeline</span>
+                  <span class="skill-level">Real-Time Asset Delivery</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-solid fa-eye"></i> WebGL &amp; Canvas</span>
+                  <span class="skill-level">Interactive Real-time Rendering</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 82%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-solid fa-wand-magic"></i> AI-Assisted Visual Media</span>
+                  <span class="skill-level">Commercial Production</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 86%;"></div></div>
+              </div>
+            </div>
+
+            <div class="skill-badges-footer">
+              <span class="badge">Blender</span>
+              <span class="badge">Python Scripting</span>
+              <span class="badge">.GLB export</span>
+              <span class="badge">WebGL</span>
+              <span class="badge">AI Media</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Tools & Workflow -->
+          <div class="skill-category-card">
+            <div class="skill-card-top">
+              <div class="skill-category-icon">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+              </div>
+              <div>
+                <h3 class="skill-category-title">Tools &amp; Workflow</h3>
+                <p class="skill-category-desc">Version control, developer environments, and agentic workflows</p>
+              </div>
+            </div>
+
+            <div class="skill-items-list">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-brands fa-git-alt"></i> Git</span>
+                  <span class="skill-level">Distributed Version Control</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-brands fa-github"></i> GitHub</span>
+                  <span class="skill-level">CI/CD, PRs &amp; Collaboration</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 92%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-solid fa-atom"></i> Antigravity IDE</span>
+                  <span class="skill-level">Next-Gen Agentic Dev</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 94%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-solid fa-terminal"></i> VS Code &amp; Terminal</span>
+                  <span class="skill-level">Power Shell &amp; Bash</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 88%;"></div></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-name"><i class="fa-solid fa-network-wired"></i> REST &amp; API Design</span>
+                  <span class="skill-level">Endpoint Integration</span>
+                </div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 86%;"></div></div>
+              </div>
+            </div>
+
+            <div class="skill-badges-footer">
+              <span class="badge">Git</span>
+              <span class="badge">GitHub</span>
+              <span class="badge">Antigravity IDE</span>
+              <span class="badge">VS Code</span>
+              <span class="badge">PowerShell</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PROJECTS / INTERNSHIPS -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Featured Works &amp; Systems</span>
+          <h2 class="section-title">Projects / Internships</h2>
+          <p class="section-subtitle">
+            Hand-crafted software platforms, procedural pipelines, and high-performance visual solutions.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Campus 360 -->
+          <article class="project-card featured-project">
+            <div class="project-badge-tag"><i class="fa-solid fa-star"></i> Flagship Full-Stack Platform</div>
+            <div class="project-header">
+              <div class="project-meta-top">
+                <span class="project-category">Institutional Campus Platform</span>
+                <span class="project-duration">Zeal Ecosystem</span>
+              </div>
+              <h3 class="project-title">Campus 360 (Zeal Ecosystem)</h3>
+              <p class="project-summary">
+                A high-impact, 6-module unified digital campus platform engineered to modernize student life, faculty workflows, and administrative processes across Zeal College of Engineering and Research.
+              </p>
+            </div>
+
+            <!-- The 6 Modules Showcase -->
+            <div class="modules-overview">
+              <div class="modules-heading">
+                <i class="fa-solid fa-cubes-stacked"></i> 6 Integrated Enterprise Modules:
+              </div>
+              <div class="modules-list">
+                <div class="module-item" data-module="1">
+                  <div class="module-number">01</div>
+                  <div class="module-info">
+                    <h4>Smart Lost &amp; Found</h4>
+                    <p>Image-tagged searchable item directory with verification protocols.</p>
+                  </div>
+                </div>
+
+                <div class="module-item" data-module="2">
+                  <div class="module-number">02</div>
+                  <div class="module-info">
+                    <h4>Mentorship &amp; Teammate Finder</h4>
+                    <p>Skill-matching algorithm for hackathon teams and senior-junior peer guidance.</p>
+                  </div>
+                </div>
+
+                <div class="module-item" data-module="3">
+                  <div class="module-number">03</div>
+                  <div class="module-info">
+                    <h4>HOD-Approved Maintenance Ticketing</h4>
+                    <p>Hierarchical approval pipeline for department labs, hardware, and classroom issues.</p>
+                  </div>
+                </div>
+
+                <div class="module-item" data-module="4">
+                  <div class="module-number">04</div>
+                  <div class="module-info">
+                    <h4>Academic Social Network</h4>
+                    <p>Department-wide announcements, study groups, discussions, and technical updates.</p>
+                  </div>
+                </div>
+
+                <div class="module-item" data-module="5">
+                  <div class="module-number">05</div>
+                  <div class="module-info">
+                    <h4>PYQ Vault</h4>
+                    <p>Curated Previous Year Questions repository with subject filters and solution notes.</p>
+                  </div>
+                </div>
+
+                <div class="module-item" data-module="6">
+                  <div class="module-number">06</div>
+                  <div class="module-info">
+                    <h4>Campus Marketplace</h4>
+                    <p>Peer-to-peer textbook exchange, lab kit sharing, and component resale.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-stack">
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Prisma ORM</span>
+              <span class="tech-tag">PostgreSQL / SQLite</span>
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">RBAC Security</span>
+            </div>
+
+            <div class="project-actions">
+              <button class="btn btn-primary btn-sm" onclick="openCampusModal()">
+                <i class="fa-solid fa-circle-info"></i> Explore Module Specs
+              </button>
+              <a href="#contact" class="btn btn-outline btn-sm">
+                <i class="fa-solid fa-code-branch"></i> Inquire Architecture
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: Procedural 3D Architectural Generator -->
+          <article class="project-card">
+            <div class="project-badge-tag secondary"><i class="fa-solid fa-cube"></i> Procedural 3D &amp; Scripting</div>
+            <div class="project-header">
+              <div class="project-meta-top">
+                <span class="project-category">Computational 3D Modeling</span>
+                <span class="project-duration">Python &amp; Blender Pipeline</span>
+              </div>
+              <h3 class="project-title">Procedural 3D Architectural Generator</h3>
+              <p class="project-summary">
+                Automated 3D architectural asset generation engine implemented in Python for Blender (`bpy`). Generates parametric structures, facade geometry, and exports optimized `.glb` assets for web runtimes.
+              </p>
+            </div>
+
+            <div class="project-highlights">
+              <div class="highlight-item">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Parametric floor, window, and structural geometry generation via mathematical rules.</span>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Automated UV unwrapping, material assignment, and mesh decimation.</span>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Lossless `.glb` / glTF binary export pipeline optimized for Three.js and web viewports.</span>
+              </div>
+            </div>
+
+            <div class="project-stack">
+              <span class="tech-tag">Blender</span>
+              <span class="tech-tag">Python Scripting (bpy)</span>
+              <span class="tech-tag">.GLB Export</span>
+              <span class="tech-tag">glTF 2.0</span>
+              <span class="tech-tag">Computational Geometry</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="#contact" class="btn btn-outline btn-sm">
+                <i class="fa-brands fa-github"></i> View Script Samples
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3: Anatomical 3D & Commercial Visualizations -->
+          <article class="project-card">
+            <div class="project-badge-tag secondary"><i class="fa-solid fa-film"></i> Interactive WebGL &amp; AI Media</div>
+            <div class="project-header">
+              <div class="project-meta-top">
+                <span class="project-category">Real-time WebGL &amp; Media</span>
+                <span class="project-duration">Visual Engineering</span>
+              </div>
+              <h3 class="project-title">Anatomical 3D &amp; Commercial Visualizations</h3>
+              <p class="project-summary">
+                High-fidelity interactive 3D WebGL visualization of the human circulatory system paired with cinematic AI-directed product commercial animations designed for real-time web delivery and marketing.
+              </p>
+            </div>
+
+            <div class="project-highlights">
+              <div class="highlight-item">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Real-time WebGL interactive circulatory model with camera orbital control and blood-flow particles.</span>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>AI-assisted visual media direction, lighting orchestration, and motion camera choreography.</span>
+              </div>
+              <div class="highlight-item">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Lightweight web-ready rendering pipeline maintaining smooth 60 FPS performance.</span>
+              </div>
+            </div>
+
+            <div class="project-stack">
+              <span class="tech-tag">WebGL</span>
+              <span class="tech-tag">HTML5 Canvas</span>
+              <span class="tech-tag">Blender Cycles</span>
+              <span class="tech-tag">AI Visual Direction</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="#contact" class="btn btn-outline btn-sm">
+                <i class="fa-solid fa-play"></i> Watch Case Study
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CERTIFICATIONS / ACHIEVEMENTS -->
+    <section id="certifications" class="section certs-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Recognitions &amp; Milestones</span>
+          <h2 class="section-title">Certifications / Achievements</h2>
+          <p class="section-subtitle">
+            Institutional achievements, placement accelerator coding accomplishments, and technical milestones.
+          </p>
+        </div>
+
+        <div class="certs-grid">
+          <!-- Achievement 1 -->
+          <div class="cert-card">
+            <div class="cert-icon-wrapper">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta">
+                <span class="cert-type">Assessment Milestone</span>
+                <span class="cert-date">2025–2026</span>
+              </div>
+              <h3 class="cert-title">Zeal Corporate Placement Cell Career Accelerator</h3>
+              <h4 class="cert-issuer">Zeal College of Engineering and Research, Pune</h4>
+              <p class="cert-desc">
+                High-ranking qualification and top performance in rigorous coding assessments covering Data Structures, Algorithmic Problem Solving, Full-Stack System Design, and Technical Aptitude organized by the Central Placement Cell.
+              </p>
+              <div class="cert-skills">
+                <span class="cert-pill">Data Structures</span>
+                <span class="cert-pill">Algorithms</span>
+                <span class="cert-pill">Python &amp; JS Problem Solving</span>
+                <span class="cert-pill">Placement Readiness</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Achievement 2 -->
+          <div class="cert-card">
+            <div class="cert-icon-wrapper">
+              <i class="fa-solid fa-medal"></i>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta">
+                <span class="cert-type">Engineering Milestone</span>
+                <span class="cert-date">2025–2026</span>
+              </div>
+              <h3 class="cert-title">Full-Stack Campus Prototyping Milestones</h3>
+              <h4 class="cert-issuer">Campus 360 Architecture &amp; Institutional Validation</h4>
+              <p class="cert-desc">
+                Successfully conceptualized, engineered, and demonstrated the end-to-end multi-tier architecture of Campus 360, earning faculty and peer commendation for solving critical day-to-day college operational bottlenecks with modern tech.
+              </p>
+              <div class="cert-skills">
+                <span class="cert-pill">System Architecture</span>
+                <span class="cert-pill">Next.js &amp; Prisma</span>
+                <span class="cert-pill">Digital Transformation</span>
+                <span class="cert-pill">User Experience</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT INFORMATION -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Let's Connect</span>
+          <h2 class="section-title">Contact Information</h2>
+          <p class="section-subtitle">
+            Whether for technical collaborations, internship opportunities, or engineering discussions — feel free to reach out!
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Details Column -->
+          <div class="contact-info-card">
+            <h3 class="contact-card-title">Get in Touch Directly</h3>
+            <p class="contact-card-intro">
+              I am based in Pune and open to discussions regarding full-stack software development, 3D visualization pipelines, and academic initiatives.
+            </p>
+
+            <div class="contact-details-list">
+              <!-- Location -->
+              <div class="contact-detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="detail-content">
+                  <span class="detail-label">Location</span>
+                  <span class="detail-value">Pune, Maharashtra, India</span>
+                </div>
+              </div>
+
+              <!-- College Affiliation -->
+              <div class="contact-detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-building-columns"></i></div>
+                <div class="detail-content">
+                  <span class="detail-label">Institution</span>
+                  <span class="detail-value">Zeal College of Engineering and Research (SPPU)</span>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="contact-detail-item">
+                <div class="detail-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="detail-content">
+                  <span class="detail-label">Email</span>
+                  <div class="email-copy-wrapper">
+                    <a href="mailto:shreya.palhade@example.com" class="detail-value detail-link" id="email-link">shreya.palhade@example.com</a>
+                    <button type="button" class="copy-btn" id="copy-email-btn" title="Copy email address" aria-label="Copy email">
+                      <i class="fa-regular fa-copy"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- GitHub -->
+              <div class="contact-detail-item">
+                <div class="detail-icon"><i class="fa-brands fa-github"></i></div>
+                <div class="detail-content">
+                  <span class="detail-label">GitHub</span>
+                  <a href="https://github.com/shreyapalhade" target="_blank" rel="noopener noreferrer" class="detail-value detail-link">
+                    github.com/shreyapalhade <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- LinkedIn -->
+              <div class="contact-detail-item">
+                <div class="detail-icon"><i class="fa-brands fa-linkedin"></i></div>
+                <div class="detail-content">
+                  <span class="detail-label">LinkedIn</span>
+                  <a href="https://linkedin.com/in/shreyapalhade" target="_blank" rel="noopener noreferrer" class="detail-value detail-link">
+                    linkedin.com/in/shreyapalhade <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-social-icons">
+              <a href="https://github.com/shreyapalhade" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub Profile">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="https://linkedin.com/in/shreyapalhade" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn Profile">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="mailto:shreya.palhade@example.com" class="social-btn" aria-label="Email Shreya">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <div class="contact-form-card">
+            <h3 class="contact-card-title">Send a Direct Message</h3>
+            <p class="contact-card-intro">
+              Leave a note below and I'll get back to you promptly.
+            </p>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="form-name">Your Name <span class="required">*</span></label>
+                  <div class="input-wrapper">
+                    <i class="fa-regular fa-user input-icon"></i>
+                    <input type="text" id="form-name" name="name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                  </div>
+                  <span class="error-msg" id="name-error">Please enter your name</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="form-email">Your Email <span class="required">*</span></label>
+                  <div class="input-wrapper">
+                    <i class="fa-regular fa-envelope input-icon"></i>
+                    <input type="email" id="form-email" name="email" class="form-input" placeholder="name@example.com" required>
+                  </div>
+                  <span class="error-msg" id="email-error">Please enter a valid email address</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="form-subject">Subject <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-tag input-icon"></i>
+                  <input type="text" id="form-subject" name="subject" class="form-input" placeholder="Project Inquiry / Internship Opportunity" required>
+                </div>
+                <span class="error-msg" id="subject-error">Please enter a subject</span>
+              </div>
+
+              <div class="form-group">
+                <label for="form-message">Message <span class="required">*</span></label>
+                <div class="input-wrapper textarea-wrapper">
+                  <i class="fa-regular fa-comment-dots input-icon textarea-icon"></i>
+                  <textarea id="form-message" name="message" rows="5" class="form-input form-textarea" placeholder="Hello Shreya, I'd like to talk about..." required></textarea>
+                </div>
+                <span class="error-msg" id="message-error">Please provide a message (minimum 10 characters)</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
+                <span class="btn-text">Send Message</span>
+                <i class="fa-solid fa-paper-plane btn-icon"></i>
+                <span class="btn-loader" style="display: none;"><i class="fa-solid fa-spinner fa-spin"></i> Sending...</span>
+              </button>
+            </form>
+
+            <!-- Submission Confirmation Message -->
+            <div id="submission-confirmation" class="submission-confirmation" style="display: none;" role="alert">
+              <div class="confirm-icon">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <h4 class="confirm-title">Message Received!</h4>
+              <p class="confirm-text">
+                Thank you for reaching out, <strong id="confirm-sender-name"></strong>. Your message has been successfully dispatched. Shreya will review it shortly.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm" id="reset-form-btn">
+                <i class="fa-solid fa-arrow-rotate-left"></i> Send Another Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Campus 360 Interactive Modal -->
+  <div id="campus-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">Institutional System Architecture</span>
+          <h3 id="modal-title" class="modal-title">Campus 360 — Detailed 6 Modules</h3>
+        </div>
+        <button class="modal-close-btn" id="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-desc">
+          Engineered for Zeal College of Engineering and Research, Pune. Campus 360 eliminates fragmented communication channels by unifying student, department, and administration services into a centralized, role-based application.
+        </p>
+
+        <div class="modal-modules-grid">
+          <div class="modal-module-card">
+            <div class="mod-icon"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+            <h4>1. Smart Lost &amp; Found</h4>
+            <p>Categorized listing with image uploads, status filters (Reported, Claimed, Returned), and an administrative verification chain.</p>
+          </div>
+
+          <div class="modal-module-card">
+            <div class="mod-icon"><i class="fa-solid fa-user-group"></i></div>
+            <h4>2. Mentorship &amp; Teammate Finder</h4>
+            <p>Smart skill-tagging matching students for hackathon squads, research projects, and senior guidance across ECE and other departments.</p>
+          </div>
+
+          <div class="modal-module-card">
+            <div class="mod-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+            <h4>3. HOD-Approved Maintenance Ticketing</h4>
+            <p>Role-based multi-tier approval workflow for lab apparatus, electrical infrastructure, and network repairs with SLA tracking.</p>
+          </div>
+
+          <div class="modal-module-card">
+            <div class="mod-icon"><i class="fa-solid fa-comments"></i></div>
+            <h4>4. Academic Social Network</h4>
+            <p>Departmental feeds, technical club announcements, student discussion threads, and official notices without external noise.</p>
+          </div>
+
+          <div class="modal-module-card">
+            <div class="mod-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+            <h4>5. PYQ Vault</h4>
+            <p>Comprehensive Savitribai Phule Pune University (SPPU) Previous Year Question papers organized by semester, subject, and credit pattern.</p>
+          </div>
+
+          <div class="modal-module-card">
+            <div class="mod-icon"><i class="fa-solid fa-store"></i></div>
+            <h4>6. Campus Marketplace</h4>
+            <p>Student-to-student safe marketplace for second-hand engineering textbooks, drawing kits, lab equipment, and electronic components.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-sm" id="modal-dismiss-btn">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-mark">SP</span>
+          <span class="footer-name">Shreya Santosh Palhade</span>
+        </div>
+        <p class="footer-tagline">
+          Second-Year B.Tech in Electronics &amp; Computer Engineering • Zeal College of Engineering and Research, Pune (SPPU)
+        </p>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#education">Education</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#certifications">Achievements</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; 2026 Shreya Santosh Palhade. Built with Navy Blue (#14213D) &amp; Amber-Orange (#FCA311) palette.
+        </p>
+        <a href="#about" class="back-to-top" id="back-to-top" aria-label="Back to top">
+          <span>Top</span>
+          <i class="fa-solid fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular Javascript File -->
+  <script src="script.js"></script>
+</body>
+</html>
