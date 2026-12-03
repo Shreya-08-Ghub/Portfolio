@@ -1,12 +1,17 @@
 /**
  * PORTFOLIO JAVASCRIPT - SHREYA SANTOSH PALHADE
- * Interactive functionality: Theme toggle (localStorage), Smooth scroll,
- * Active nav highlighting, Mobile drawer, Contact form validation & confirmation,
- * Modal system, and Ambient Geometric Canvas.
+ * Static client-side interactivity for GitHub Pages and local preview:
+ * - Light / Dark theme toggle persisted in localStorage
+ * - Responsive mobile hamburger menu drawer & smooth-scroll navigation
+ * - Save as PDF / Print trigger (window.print)
+ * - Instant client-side Contact Form validation & confirmation display
+ * - Email copy-to-clipboard & Campus 360 architecture modal
+ * - Subtle ambient geometric canvas
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initPrintButton();
   initNavigation();
   initContactForm();
   initEmailCopy();
@@ -15,41 +20,57 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* --------------------------------------------------------------------------
-   1. Theme Management (Dark / Light with localStorage persistence)
+   1. Theme Toggle (Light / Dark saved in localStorage)
    -------------------------------------------------------------------------- */
 function initTheme() {
   const themeToggleBtn = document.getElementById('theme-toggle');
   const htmlRoot = document.documentElement;
+  const STORAGE_KEY = 'shreya_portfolio_theme';
 
-  // Retrieve saved theme or default to dark
-  const savedTheme = localStorage.getItem('shreya_portfolio_theme') || 'dark';
-  applyTheme(savedTheme);
+  const savedTheme = localStorage.getItem(STORAGE_KEY) || 'light';
+  applyTheme(savedTheme, false);
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = htmlRoot.getAttribute('data-theme') || 'dark';
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      applyTheme(newTheme);
-      showToast(`Switched to ${newTheme.toUpperCase()} theme`, 'fa-circle-half-stroke');
+      const currentTheme = htmlRoot.getAttribute('data-theme') || 'light';
+      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme, true);
     });
   }
 
-  function applyTheme(theme) {
+  function applyTheme(theme, notify) {
     htmlRoot.setAttribute('data-theme', theme);
-    localStorage.setItem('shreya_portfolio_theme', theme);
-    
-    // Update theme-toggle aria label
+    localStorage.setItem(STORAGE_KEY, theme);
+
     if (themeToggleBtn) {
-      themeToggleBtn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+      themeToggleBtn.setAttribute(
+        'aria-label',
+        theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+      );
     }
 
-    // Trigger canvas update
+    if (notify) {
+      showToast(`Switched to ${theme === 'dark' ? 'Dark' : 'Light'} theme`, 'fa-circle-half-stroke');
+    }
+
     window.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme } }));
   }
 }
 
 /* --------------------------------------------------------------------------
-   2. Navigation, Smooth Scrolling & Active Section Tracker
+   2. Save as PDF / Print Button
+   -------------------------------------------------------------------------- */
+function initPrintButton() {
+  const printBtn = document.getElementById('print-pdf-btn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      window.print();
+    });
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Sticky Navigation, Hamburger Menu & Active Section Tracking
    -------------------------------------------------------------------------- */
 function initNavigation() {
   const navbarWrapper = document.getElementById('navbar-wrapper');
@@ -58,173 +79,158 @@ function initNavigation() {
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
 
-  // Scroll effect on navbar
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      navbarWrapper?.classList.add('scrolled');
-    } else {
-      navbarWrapper?.classList.remove('scrolled');
-    }
-  }, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (window.scrollY > 36) {
+        navbarWrapper?.classList.add('scrolled');
+      } else {
+        navbarWrapper?.classList.remove('scrolled');
+      }
+    },
+    { passive: true }
+  );
 
-  // Mobile menu toggle
+  function closeMenu() {
+    mobileToggle?.classList.remove('active');
+    mobileToggle?.setAttribute('aria-expanded', 'false');
+    navMenu?.classList.remove('open');
+  }
+
   if (mobileToggle && navMenu) {
     mobileToggle.addEventListener('click', () => {
       const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
-      mobileToggle.setAttribute('aria-expanded', !isExpanded);
+      mobileToggle.setAttribute('aria-expanded', String(!isExpanded));
       mobileToggle.classList.toggle('active');
       navMenu.classList.toggle('open');
     });
 
-    // Close menu when a link is clicked
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileToggle.classList.remove('active');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        navMenu.classList.remove('open');
-      });
+    navLinks.forEach((link) => {
+      link.addEventListener('click', closeMenu);
     });
 
-    // Close on click outside
-    document.addEventListener('click', (e) => {
-      if (!navMenu.contains(e.target) && !mobileToggle.contains(e.target) && navMenu.classList.contains('open')) {
-        mobileToggle.classList.remove('active');
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        navMenu.classList.remove('open');
+    document.addEventListener('click', (event) => {
+      if (
+        navMenu.classList.contains('open') &&
+        !navMenu.contains(event.target) &&
+        !mobileToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+        closeMenu();
       }
     });
   }
 
-  // Active section observer on scroll
-  const observerOptions = {
-    root: null,
-    rootMargin: '-30% 0px -60% 0px',
-    threshold: 0
-  };
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    },
+    {
+      root: null,
+      rootMargin: '-28% 0px -60% 0px',
+      threshold: 0
+    }
+  );
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach(link => {
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
-        });
-      }
-    });
-  }, observerOptions);
-
-  sections.forEach(section => observer.observe(section));
+  sections.forEach((section) => observer.observe(section));
 }
 
 /* --------------------------------------------------------------------------
-   3. Interactive Contact Form with Validation & Confirmation State
+   4. Interactive Contact Form (Name, Email, Message — Instant Confirmation)
    -------------------------------------------------------------------------- */
 function initContactForm() {
   const form = document.getElementById('contact-form');
   const confirmationBlock = document.getElementById('submission-confirmation');
   const confirmSenderName = document.getElementById('confirm-sender-name');
+  const confirmSenderEmail = document.getElementById('confirm-sender-email');
+  const confirmPreview = document.getElementById('confirm-message-preview');
   const resetBtn = document.getElementById('reset-form-btn');
-  const submitBtn = document.getElementById('form-submit-btn');
 
   if (!form) return;
 
   const nameInput = document.getElementById('form-name');
   const emailInput = document.getElementById('form-email');
-  const subjectInput = document.getElementById('form-subject');
   const messageInput = document.getElementById('form-message');
 
-  // Input listeners to clear validation errors in real-time
-  [nameInput, emailInput, subjectInput, messageInput].forEach(input => {
-    if (input) {
-      input.addEventListener('input', () => {
-        input.classList.remove('invalid');
-        const err = document.getElementById(`${input.name}-error`);
-        if (err) err.classList.remove('visible');
-      });
-    }
+  [nameInput, emailInput, messageInput].forEach((input) => {
+    if (!input) return;
+    input.addEventListener('input', () => {
+      input.classList.remove('invalid');
+      const err = document.getElementById(`${input.name}-error`);
+      if (err) err.classList.remove('visible');
+    });
   });
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    let isValid = true;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
 
-    // Validate Name
-    if (!nameInput.value.trim()) {
-      showError(nameInput, 'name-error');
-      isValid = false;
+    const nameVal = nameInput.value.trim();
+    const emailVal = emailInput.value.trim();
+    const messageVal = messageInput.value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    let firstInvalid = null;
+
+    if (nameVal.length < 2) {
+      markInvalid(nameInput, 'name-error');
+      firstInvalid = firstInvalid || nameInput;
     }
 
-    // Validate Email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
-      showError(emailInput, 'email-error');
-      isValid = false;
+    if (!emailRegex.test(emailVal)) {
+      markInvalid(emailInput, 'email-error');
+      firstInvalid = firstInvalid || emailInput;
     }
 
-    // Validate Subject
-    if (!subjectInput.value.trim()) {
-      showError(subjectInput, 'subject-error');
-      isValid = false;
+    if (messageVal.length < 10) {
+      markInvalid(messageInput, 'message-error');
+      firstInvalid = firstInvalid || messageInput;
     }
 
-    // Validate Message (at least 10 characters)
-    if (!messageInput.value.trim() || messageInput.value.trim().length < 10) {
-      showError(messageInput, 'message-error');
-      isValid = false;
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
     }
 
-    if (!isValid) return;
+    if (confirmSenderName) confirmSenderName.textContent = nameVal;
+    if (confirmSenderEmail) confirmSenderEmail.textContent = emailVal;
+    if (confirmPreview) confirmPreview.textContent = `"${messageVal}"`;
 
-    // Simulation of network transmission with loader state
-    const btnText = submitBtn.querySelector('.btn-text');
-    const btnIcon = submitBtn.querySelector('.btn-icon');
-    const btnLoader = submitBtn.querySelector('.btn-loader');
+    form.hidden = true;
+    confirmationBlock.hidden = false;
 
-    btnText.style.display = 'none';
-    btnIcon.style.display = 'none';
-    btnLoader.style.display = 'inline-flex';
-    submitBtn.disabled = true;
-
-    setTimeout(() => {
-      // Transition to confirmed state
-      form.style.display = 'none';
-      if (confirmSenderName) {
-        confirmSenderName.textContent = nameInput.value.trim();
-      }
-      confirmationBlock.style.display = 'block';
-
-      showToast('Message submitted successfully!', 'fa-circle-check');
-
-      // Reset button state
-      btnText.style.display = 'inline';
-      btnIcon.style.display = 'inline-block';
-      btnLoader.style.display = 'none';
-      submitBtn.disabled = false;
-    }, 1000);
+    showToast('Message confirmed! Thank you for reaching out.', 'fa-circle-check');
   });
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       form.reset();
-      confirmationBlock.style.display = 'none';
-      form.style.display = 'flex';
+      confirmationBlock.hidden = true;
+      form.hidden = false;
+      nameInput?.focus();
     });
   }
 
-  function showError(inputElement, errorElementId) {
+  function markInvalid(inputElement, errorId) {
     inputElement.classList.add('invalid');
-    const err = document.getElementById(errorElementId);
+    const err = document.getElementById(errorId);
     if (err) err.classList.add('visible');
-    inputElement.focus();
   }
 }
 
 /* --------------------------------------------------------------------------
-   4. Copy-to-Clipboard for Email
+   5. Email Copy-to-Clipboard
    -------------------------------------------------------------------------- */
 function initEmailCopy() {
   const copyBtn = document.getElementById('copy-email-btn');
@@ -233,63 +239,64 @@ function initEmailCopy() {
   if (copyBtn && emailLink) {
     copyBtn.addEventListener('click', () => {
       const emailText = emailLink.textContent.trim();
-      navigator.clipboard.writeText(emailText).then(() => {
-        showToast('Email address copied to clipboard!', 'fa-copy');
-        copyBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
-        setTimeout(() => {
-          copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i>';
-        }, 2000);
-      }).catch(() => {
-        showToast('Failed to copy. Please select manually.', 'fa-triangle-exclamation');
-      });
+      navigator.clipboard
+        .writeText(emailText)
+        .then(() => {
+          showToast('Email address copied to clipboard!', 'fa-copy');
+          copyBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i>';
+          setTimeout(() => {
+            copyBtn.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i>';
+          }, 2000);
+        })
+        .catch(() => {
+          showToast('Please copy the email address manually.', 'fa-circle-info');
+        });
     });
   }
 }
 
 /* --------------------------------------------------------------------------
-   5. Campus 360 Modal System
+   6. Campus 360 Architecture Modal
    -------------------------------------------------------------------------- */
 function initCampusModal() {
   const modal = document.getElementById('campus-modal');
+  const openBtn = document.getElementById('open-campus-modal-btn');
   const closeBtn = document.getElementById('modal-close');
   const dismissBtn = document.getElementById('modal-dismiss-btn');
 
-  window.openCampusModal = function() {
-    if (modal) {
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-  };
+  function openModal() {
+    if (!modal) return;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
 
   function closeModal() {
-    if (modal) {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
   }
 
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-  if (dismissBtn) dismissBtn.addEventListener('click', closeModal);
+  window.openCampusModal = openModal;
 
-  // Close on background click
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-  }
+  openBtn?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+  dismissBtn?.addEventListener('click', closeModal);
 
-  // Close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+  modal?.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal?.classList.contains('open')) {
       closeModal();
     }
   });
 }
 
 /* --------------------------------------------------------------------------
-   6. Toast Notification Helper
+   7. Toast Notifications
    -------------------------------------------------------------------------- */
 function showToast(message, iconClass = 'fa-circle-info') {
   const container = document.getElementById('toast-container');
@@ -297,42 +304,43 @@ function showToast(message, iconClass = 'fa-circle-info') {
 
   const toast = document.createElement('div');
   toast.className = 'toast';
-  toast.innerHTML = `<i class="fa-solid ${iconClass}"></i> <span>${message}</span>`;
 
+  const icon = document.createElement('i');
+  icon.className = `fa-solid ${iconClass}`;
+  icon.setAttribute('aria-hidden', 'true');
+
+  const text = document.createElement('span');
+  text.textContent = message;
+
+  toast.append(icon, text);
   container.appendChild(toast);
 
   setTimeout(() => {
     toast.style.opacity = '0';
-    toast.style.transform = 'translateX(100%)';
+    toast.style.transform = 'translateX(40px)';
     toast.style.transition = 'all 0.3s ease';
     setTimeout(() => toast.remove(), 300);
-  }, 3200);
+  }, 3000);
 }
 
 /* --------------------------------------------------------------------------
-   7. Ambient Geometric Canvas (Procedural Background Visuals)
+   8. Ambient Geometric Canvas
    -------------------------------------------------------------------------- */
 function initAmbientCanvas() {
   const canvas = document.getElementById('ambient-canvas');
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  let animationFrameId;
-  let width, height;
+  let width = 0;
+  let height = 0;
   let particles = [];
-
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    createParticles();
-  }
 
   function getThemeColors() {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     return {
-      particleColor: isDark ? 'rgba(252, 163, 17, 0.45)' : 'rgba(20, 33, 61, 0.25)',
-      lineColor: isDark ? 'rgba(252, 163, 17, 0.08)' : 'rgba(20, 33, 61, 0.05)',
-      nodeCount: Math.min(Math.floor(window.innerWidth / 35), 45)
+      particleColor: isDark ? 'rgba(252, 163, 17, 0.45)' : 'rgba(20, 33, 61, 0.22)',
+      lineColor: isDark ? 'rgba(252, 163, 17, 0.09)' : 'rgba(20, 33, 61, 0.06)',
+      nodeCount: Math.min(Math.floor(window.innerWidth / 36), 42)
     };
   }
 
@@ -343,23 +351,28 @@ function initAmbientCanvas() {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
         radius: Math.random() * 2 + 1.2
       });
     }
+  }
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    createParticles();
   }
 
   function render() {
     ctx.clearRect(0, 0, width, height);
     const { particleColor, lineColor } = getThemeColors();
 
-    // Draw connection lines
     for (let i = 0; i < particles.length; i++) {
       for (let j = i + 1; j < particles.length; j++) {
         const dx = particles[i].x - particles[j].x;
         const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+        const dist = Math.hypot(dx, dy);
 
         if (dist < 130) {
           ctx.beginPath();
@@ -372,7 +385,6 @@ function initAmbientCanvas() {
       }
     }
 
-    // Draw nodes
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.x += p.vx;
@@ -387,14 +399,10 @@ function initAmbientCanvas() {
       ctx.fill();
     }
 
-    animationFrameId = requestAnimationFrame(render);
+    requestAnimationFrame(render);
   }
 
   window.addEventListener('resize', resize);
-  window.addEventListener('themeChanged', () => {
-    // Redraw on theme toggle
-  });
-
   resize();
   render();
 }
